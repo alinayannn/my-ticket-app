@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DeutschlandTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка -->
+        <header>
+            <span class="close-btn">Close</span>
+            <div class="logos">
+                <span class="rheinbahn-logo">Rheinbahn</span>
+                <span class="vrr-logo">VRR</span>
+            </div>
+        </header>
+
+        <!-- Основной блок (теперь со скроллом) -->
+        <main class="scroll-area">
+            <div class="ticket-header">
+                <h1>🇩🇪 DeutschlandTicket</h1>
+                <div class="timer-circle" id="timer">02:00</div>
+            </div>
+
+            <!-- QR-код -->
+            <div class="qr-container" id="qr-container">
+                <!-- ЗАМЕНИТЕ qr.jpeg НА ИМЯ ВАШЕГО НОВОГО ФАЙЛА -->
+                <img src="qr.jpeg" alt="QR Code" id="qr-image">
+            </div>
+            <p class="ticket-number">3166052881 (R1)</p>
+
+            <!-- Детали -->
+            <div class="info-block">
+                <p><strong>Ticket owner:</strong><br>
+                Elina Ergeshbaeva<br>
+                Birth date: 09/22/2004</p>
+            </div>
+
+            <div class="info-block tariff-block">
+                <p><strong>Tariff:</strong> VRR</p>
+                <div class="info-icon">i</div>
+            </div>
+
+            <div class="info-block">
+                <p><strong>Validity:</strong><br>
+                from &nbsp; 12/01/2026 00:00<br>
+                until &nbsp; 01/01/2027 03:00</p>
+            </div>
+
+            <!-- НОВЫЙ БЛОК: Информация, которая открывается при скролле -->
+            <div class="hidden-info">
+                <h3>Terms and Conditions</h3>
+                <p>This ticket is valid for all local public transport (ÖPNV) in Germany. The ticket is non-transferable and must be presented with a valid ID.</p>
+                <p>Refunds are not possible after the start of validity. The ticket must be kept in a readable condition. Any manipulation will result in the ticket becoming invalid.</p>
+                <p><strong>Customer Service:</strong><br>
+                Rheinbahn AG<br>
+                Lierenfelder Straße 42<br>
+                40231 Düsseldorf<br>
+                Germany</p>
+                <p>Hotline: 0800 123 456 789<br>
+                Email: support@rheinbahn.de</p>
+                
+                <div class="bottom-spacer"></div> 
+                <!-- Этот пустой блок нужен, чтобы текст не прилипал к кнопке Invoice -->
+            </div>
+        </main>
+
+        <!-- Низ (кнопка) -->
+        <footer>
+            <button class="invoice-btn">Invoice</button>
+            <div class="floating-icon"></div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

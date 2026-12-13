@@ -1,0 +1,222 @@
+/* Сброс стилей и базовые настройки */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+    user-select: none; 
+}
+
+/* Контейнер приложения */
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: #303030;
+    height: 100vh;
+    max-height: 850px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Убрали overflow-y: auto отсюда, перенесли в main */
+}
+
+/* Шапка (Фиксирована сверху) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #383838;
+    border-bottom: 1px solid #444;
+    flex-shrink: 0; /* Запрещает сжиматься */
+}
+
+.close-btn {
+    font-size: 16px;
+    color: #ddd;
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rheinbahn-logo {
+    color: #cc092f;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 18px;
+}
+
+.vrr-logo {
+    color: #4caf50;
+    border: 2px solid #4caf50;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Основной контент (Здесь работает скролл) */
+main.scroll-area {
+    padding: 20px;
+    flex: 1; /* Занимает всё свободное место */
+    overflow-y: auto; /* Включает вертикальную прокрутку */
+    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+}
+
+/* Скрываем полосу прокрутки для красоты (как в приложениях) */
+main.scroll-area::-webkit-scrollbar {
+    width: 0px; 
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.ticket-header h1 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.timer-circle {
+    border: 2px solid #cc092f;
+    color: #cc092f;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* QR-код */
+.qr-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s ease, filter 0.1s ease;
+    cursor: pointer;
+}
+
+.qr-container:active {
+    transform: scale(1.02);
+    filter: brightness(1.2);
+}
+
+.qr-container img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+}
+
+.ticket-number {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    margin: 10px 0 20px 0;
+}
+
+/* Блоки с информацией */
+.info-block {
+    background-color: #3b3b3b;
+    padding: 15px;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+
+.tariff-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-icon {
+    border: 1px solid #aaa;
+    color: #aaa;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Стили для нового скрытого блока с инфо */
+.hidden-info {
+    padding: 20px 5px;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.6;
+}
+
+.hidden-info h3 {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.hidden-info p {
+    margin-bottom: 15px;
+}
+
+/* Отступ в самом низу, чтобы текст не перекрывался кнопкой */
+.bottom-spacer {
+    height: 60px; 
+}
+
+/* Подвал (Фиксирован снизу) */
+footer {
+    padding: 15px 20px;
+    background-color: #303030;
+    position: relative;
+    flex-shrink: 0; /* Запрещает сжиматься */
+    border-top: 1px solid #3b3b3b;
+}
+
+.invoice-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #83c1dc;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.floating-icon {
+    position: absolute;
+    right: 25px;
+    top: -20px;
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
